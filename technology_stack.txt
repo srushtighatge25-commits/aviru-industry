@@ -1,0 +1,58 @@
+AVIRU INDUSTRY Website Technology Stack
+=======================================
+
+FRONTEND:
+--------
+• HTML5
+• CSS3 (Custom styles)
+• Vanilla JavaScript (main.js, admin.js, aurora.js)
+• Responsive design (mobile-first)
+
+BACKEND:
+-------
+• Node.js (Runtime)
+• Express.js (Web framework)
+• Socket.io (Real-time updates - prepared)
+
+DATABASE:
+--------
+• MongoDB (NoSQL)
+• Prisma ORM (Type-safe database client)
+
+KEY DEPENDENCIES:
+----------------
+• @prisma/client@5.22.0 - Database ORM
+• express@4.18.2 - Server framework
+• multer@1.4.5 - File uploads
+• bcryptjs@3.0.3 - Password hashing
+• nodemailer@6.9.7 - Email service
+• sharp@0.32.6 - Image processing/compression
+• cors@2.8.5 - Cross-origin requests
+• socket.io@4.7.5 - Real-time communication
+• uuid@9.0.0 - Unique IDs
+• json2csv@5.0.7, pdfkit@0.15.0 - Export features
+
+DEVELOPMENT TOOLS:
+-----------------
+• nodemon@3.0.1 - Auto-restart server
+• prisma@5.7.1 - Schema management
+
+FEATURES:
+--------
+• RESTful API endpoints
+• Image upload with WebP compression
+• User authentication (JWT-ready)
+• Admin panel
+• Shopping cart & wishlist
+• Order management system
+• Email notifications
+• Bulk operations support
+• Prisma-powered database operations
+
+RUN COMMANDS:
+------------
+• Development: npm run dev
+• Production: npm start
+• Database: npx prisma db push
+• Studio: npx prisma studio
+

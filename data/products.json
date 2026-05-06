@@ -1,0 +1,75 @@
+[
+  {
+    "id": "dad4be6d-5ffb-48f0-839c-750df682907c",
+    "name": "Dining Table ",
+    "category": "Dining",
+    "description": "4-Seater Dining Set is a testament to style and durability. With a dining table and 4 chairs, this set is elegant and versatile, making it ideal for small families and a great addition to any dining space. Crafted from Rubberwood construction supported by Engineered wood for strength, it guarantees solidity. The fabric upholstery on the chairs provides comfort while sitting, making long dinners a pleasure. Moreover, with a backrest featuring a flower cut-out design, this dining set elevates aesthetics. The resistive melamine finish further enhances longevity.",
+    "price": 23990,
+    "available": true,
+    "image": "/uploads/f0a071fc-1db0-43b9-b6ec-234b4e428274-Dining Table.webp",
+    "createdAt": "2026-04-26T13:28:47.447Z",
+    "updatedAt": "2026-04-26T15:35:49.946Z"
+  },
+  {
+    "id": "c3da7942-6d76-4aee-a096-d1251f831b91",
+    "name": "Study Table ",
+    "category": "Office",
+    "description": "Sleek lines and a rich brown Color with melamine finish creates a modern look. Three spacious drawers and a convenient shelf keep study materials, notebooks, office supplies or favorite books. Crafted from sturdy engineered wood is reliable support for growing minds and passions. Give the gift of knowledge and empowerment to your kids and value their education and creativity.",
+    "price": 10990,
+    "available": true,
+    "image": "/uploads/b3b242db-69be-494b-94f3-2bf5f66fe062-Study Table.webp",
+    "createdAt": "2026-04-26T14:00:06.024Z",
+    "updatedAt": "2026-04-27T06:18:23.996Z"
+  },
+  {
+    "id": "44b6572e-4024-4113-a57f-37a267e9e5ce",
+    "name": "Sofa",
+    "category": "Living Room",
+    "description": "",
+    "price": 45000,
+    "available": true,
+    "image": "/uploads/6c19db1c-e8f5-49f5-adb3-72b1b487e1f8-WhatsApp Image 2026-04-26 at 9.17.26 PM.jpeg",
+    "createdAt": "2026-05-02T16:02:31.673Z"
+  },
+  {
+    "id": "0a954b93-b7a0-443b-8773-c1608914c643",
+    "name": "Sofa",
+    "category": "Living Room",
+    "description": "",
+    "price": 45000,
+    "available": true,
+    "image": "/uploads/9ba552d9-0203-42d8-9b88-d6d9784bb55b-WhatsApp Image 2026-04-26 at 9.17.30 PM.jpeg",
+    "createdAt": "2026-05-02T16:04:10.990Z",
+    "updatedAt": "2026-05-02T16:10:45.068Z"
+  },
+  {
+    "id": "a8b6bf13-9e92-4dd1-a7eb-e3be15bc6f9b",
+    "name": "Mandir",
+    "category": "Other",
+    "description": "",
+    "price": 4500,
+    "available": true,
+    "image": "/uploads/d305c425-c73b-4ba5-8a66-162212d98634-WhatsApp Image 2026-04-26 at 9.14.58 PM (1).jpeg",
+    "createdAt": "2026-05-02T16:04:53.620Z"
+  },
+  {
+    "id": "98a511ac-4dab-4f1a-80bb-b669500268d9",
+    "name": "Mandir",
+    "category": "Other",
+    "description": "",
+    "price": 4500,
+    "available": true,
+    "image": "/uploads/74085ed6-aa70-4b0b-b6f7-e77174cfaebd-WhatsApp Image 2026-04-26 at 9.15.02 PM (1).jpeg",
+    "createdAt": "2026-05-02T16:05:16.062Z"
+  },
+  {
+    "id": "12ce177a-2934-4580-8f8e-2d752e17ec90",
+    "name": "TV Unit",
+    "category": "Living Room",
+    "description": "",
+    "price": 75000,
+    "available": true,
+    "image": "/uploads/fcf86d48-c7a3-4165-b8d8-07c995f9bbdc-WhatsApp Image 2026-04-26 at 10.05.16 PM (1).jpeg",
+    "createdAt": "2026-05-02T16:05:51.931Z"
+  }
+]

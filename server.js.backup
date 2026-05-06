@@ -1,0 +1,820 @@
+const express = require('express');
+const multer = require('multer');
+const cors = require('cors');
+const fs = require('fs');
+const path = require('path');
+const { v4: uuidv4 } = require('uuid');
+const bcrypt = require('bcryptjs');
+const nodemailer = require('nodemailer');
+const sharp = require('sharp');
+
+// Image compression settings
+const COMPRESSION_SETTINGS = {
+  maxWidth: 1200,
+  quality: 80,
+  format: 'webp'
+};
+
+// Helper: Compress image using sharp
+async function compressImage(inputPath, outputPath) {
+  try {
+    await sharp(inputPath)
+      .resize(COMPRESSION_SETTINGS.maxWidth, null, {
+        withoutEnlargement: true,
+        fit: 'inside'
+      })
+      .webp({ quality: COMPRESSION_SETTINGS.quality })
+      .toFile(outputPath);
+    return true;
+  } catch (err) {
+    console.error('Image compression error:', err.message);
+    return false;
+  }
+}
+
+// Helper: Check if file is an image
+function isImageFile(mimetype) {
+  return mimetype && mimetype.startsWith('image/');
+}
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const SALT_ROUNDS = 10;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static('public'));
+app.use('/uploads', express.static('uploads'));
+
+// Ensure data directory exists
+const DATA_DIR = path.join(__dirname, 'data');
+const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
+const USERS_FILE = path.join(DATA_DIR, 'users.json');
+const WISHLISTS_FILE = path.join(DATA_DIR, 'wishlists.json');
+const CARTS_FILE = path.join(DATA_DIR, 'carts.json');
+const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
+
+if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR);
+if (!fs.existsSync(PRODUCTS_FILE)) fs.writeFileSync(PRODUCTS_FILE, '[]', 'utf8');
+if (!fs.existsSync(USERS_FILE)) fs.writeFileSync(USERS_FILE, '[]', 'utf8');
+if (!fs.existsSync(WISHLISTS_FILE)) fs.writeFileSync(WISHLISTS_FILE, '{}', 'utf8');
+if (!fs.existsSync(CARTS_FILE)) fs.writeFileSync(CARTS_FILE, '{}', 'utf8');
+if (!fs.existsSync(ORDERS_FILE)) fs.writeFileSync(ORDERS_FILE, '[]', 'utf8');
+
+// Multer config for image uploads with compression
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const uploadDir = path.join(__dirname, 'uploads');
+    if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    // Use .webp extension for compressed images
+    const uniqueName = `${uuidv4()}.webp`;
+    cb(null, uniqueName);
+  }
+});
+
+// Custom file upload handler with compression
+const imageUpload = multer({ 
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) cb(null, true);
+    else cb(new Error('Only image files are allowed!'));
+  }
+});
+
+// Middleware to handle image compression after multer processes the file
+const compressImageMiddleware = async (req, res, next) => {
+  if (!req.file) return next();
+  
+  const inputPath = req.file.path;
+  const outputPath = inputPath; // Overwrite the original file
+  
+  // Compress the image
+  const success = await compressImage(inputPath, outputPath);
+  
+  if (success) {
+    // Get compressed file info
+    const stats = fs.statSync(outputPath);
+    const originalSize = req.file.size;
+    const compressedSize = stats.size;
+    const savings = ((originalSize - compressedSize) / originalSize * 100).toFixed(1);
+    console.log(`Image compressed: ${req.file.originalname} -> ${req.file.filename} (${savings}% smaller)`);
+  }
+  
+  next();
+};
+
+// ===== PRISMA DATABASE CLIENT =====
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient({
+  log: ['query', 'info', 'warn', 'error']
+});
+
+
+
+
+// Prisma helper functions (replaces JSON)
+const readProducts = (params = {}) => prisma.product.findMany(params);
+const readUsers = (params = {}) => prisma.user.findMany(params);
+const readOrders = (params = {}) => prisma.order.findMany(params);
+
+const createProduct = (data) => prisma.product.create({ data });
+const updateProduct = (id, data) => prisma.product.update({ where: { id }, data });
+const deleteProduct = (id) => prisma.product.delete({ where: { id } });
+
+const createUser = (data) => prisma.user.create({ data });
+const findUserByEmail = (email) => prisma.user.findUnique({ where: { email } });
+
+const createOrder = (data) => prisma.order.create({ data });
+const updateOrderStatus = (id, status, note) => prisma.order.update({
+  where: { id },
+  data: {
+    status,
+    statusHistory: {
+      push: { status, timestamp: new Date().toISOString(), note }
+    }
+  }
+});
+
+const createOrderItem = (data) => prisma.orderItem.create({ data });
+
+// Wishlist/Cart stored as JSON in User for migration simplicity (future: separate models)
+// Get wishlist: prisma.user.findUnique({ where: { id }, select: { wishlist: true } })
+const updateUserWishlist = (userId, wishlist) => prisma.user.update({
+  where: { id: userId },
+  data: { wishlist: JSON.stringify(wishlist) }
+});
+
+const updateUserCart = (userId, cart) => prisma.user.update({
+  where: { id: userId },
+  data: { cart: JSON.stringify(cart) }
+});
+
+// Graceful shutdown
+process.on('SIGINT', async () => {
+  await prisma.$disconnect();
+  process.exit(0);
+});
+
+// Admin credentials (in production use hashed passwords)
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = 'admin123';
+
+// Email transporter (mock fallback if no SMTP config)
+let transporter = null;
+try {
+  transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: parseInt(process.env.SMTP_PORT || '587'),
+    secure: false,
+    auth: {
+      user: process.env.SMTP_USER || '',
+      pass: process.env.SMTP_PASS || ''
+    }
+  });
+} catch (e) {
+  console.log('Email not configured, using mock sender');
+}
+
+async function sendOrderConfirmationEmail(to, order) {
+  const itemsList = order.items.map(item => 
+    `<tr>
+      <td style="padding:8px;border:1px solid #e2e8f0;">${item.name}</td>
+      <td style="padding:8px;border:1px solid #e2e8f0;text-align:center;">${item.quantity}</td>
+      <td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">₹${item.price.toLocaleString('en-IN')}</td>
+      <td style="padding:8px;border:1px solid #e2e8f0;text-align:right;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</td>
+    </tr>`
+  ).join('');
+
+  const html = `
+    <div style="font-family:Poppins,sans-serif;max-width:600px;margin:0 auto;">
+      <div style="background:#1e3a8a;color:#fff;padding:24px;text-align:center;">
+        <h2 style="margin:0;">AVIRU INDUSTRY</h2>
+        <p style="margin:4px 0 0;">Order Confirmation</p>
+      </div>
+      <div style="padding:24px;background:#f8fafc;">
+        <h3 style="color:#1e293b;">Thank you for your order!</h3>
+        <p style="color:#475569;">Hello ${order.customerName}, your order has been placed successfully.</p>
+        <div style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <p style="margin:4px 0;"><strong>Order ID:</strong> ${order.id}</p>
+          <p style="margin:4px 0;"><strong>Date:</strong> ${new Date(order.createdAt).toLocaleString()}</p>
+          <p style="margin:4px 0;"><strong>Payment:</strong> Cash on Delivery</p>
+          <p style="margin:4px 0;"><strong>Status:</strong> ${order.status}</p>
+        </div>
+        <h4 style="color:#1e293b;">Delivery Address</h4>
+        <div style="background:#fff;border-radius:8px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <p style="margin:4px 0;">${order.deliveryAddress.fullName}</p>
+          <p style="margin:4px 0;">${order.deliveryAddress.phone}</p>
+          <p style="margin:4px 0;">${order.deliveryAddress.address}</p>
+          <p style="margin:4px 0;">${order.deliveryAddress.city} - ${order.deliveryAddress.pincode}</p>
+        </div>
+        <h4 style="color:#1e293b;">Order Items</h4>
+        <table style="width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <thead style="background:#e2e8f0;">
+            <tr>
+              <th style="padding:8px;text-align:left;">Product</th>
+              <th style="padding:8px;text-align:center;">Qty</th>
+              <th style="padding:8px;text-align:right;">Price</th>
+              <th style="padding:8px;text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${itemsList}
+          </tbody>
+          <tfoot style="background:#f1f5f9;">
+            <tr>
+              <td colspan="3" style="padding:8px;text-align:right;font-weight:bold;">Total Amount:</td>
+              <td style="padding:8px;text-align:right;font-weight:bold;color:#1e3a8a;">₹${order.totalAmount.toLocaleString('en-IN')}</td>
+            </tr>
+          </tfoot>
+        </table>
+        <p style="color:#475569;margin-top:16px;font-size:0.9rem;">You can track your order status on our website. We will notify you when your order is shipped.</p>
+      </div>
+      <div style="background:#0f172a;color:#94a3b8;padding:16px;text-align:center;font-size:0.85rem;">
+        <p style="margin:0;">AVIRU INDUSTRY | 123 Industrial Estate, Mumbai</p>
+        <p style="margin:4px 0 0;">info@aviruindustry.com | +91 98765 43210</p>
+      </div>
+  `;
+
+  const mailOptions = {
+    from: '"AVIRU INDUSTRY" <orders@aviruindustry.com>',
+    to,
+    subject: `Order Confirmed - ${order.id}`,
+    html
+  };
+
+  if (transporter && process.env.SMTP_USER) {
+    try {
+      await transporter.sendMail(mailOptions);
+      console.log('Order confirmation email sent to', to);
+    } catch (err) {
+      console.error('Email send failed:', err.message);
+    }
+  } else {
+    console.log('Mock email sent to', to, 'for order', order.id);
+  }
+}
+
+// ─── API ROUTES ───
+
+// Get all products with pagination, search, filter, and sort
+app.get('/api/products', (req, res) => {
+  let products = readProducts();
+  
+  // Filter by availability
+  const available = req.query.available;
+  if (available === 'true') {
+    products = products.filter(p => p.available !== false);
+  } else if (available === 'false') {
+    products = products.filter(p => p.available === false);
+  }
+  
+  // Search by name, category, or description
+  const search = req.query.search;
+  if (search) {
+    const searchLower = search.toLowerCase();
+    products = products.filter(p => 
+      p.name.toLowerCase().includes(searchLower) ||
+      p.category.toLowerCase().includes(searchLower) ||
+      (p.description && p.description.toLowerCase().includes(searchLower))
+    );
+  }
+  
+  // Filter by category
+  const category = req.query.category;
+  if (category && category !== 'All') {
+    products = products.filter(p => p.category === category);
+  }
+  
+  // Filter by price range
+  const minPrice = parseFloat(req.query.minPrice);
+  const maxPrice = parseFloat(req.query.maxPrice);
+  if (!isNaN(minPrice)) {
+    products = products.filter(p => parseFloat(p.price) >= minPrice);
+  }
+  if (!isNaN(maxPrice)) {
+    products = products.filter(p => parseFloat(p.price) <= maxPrice);
+  }
+  
+  // Sort options
+  const sort = req.query.sort;
+  if (sort) {
+    switch(sort) {
+      case 'price_asc':
+        products.sort((a, b) => parseFloat(a.price) - parseFloat(b.price));
+        break;
+      case 'price_desc':
+        products.sort((a, b) => parseFloat(b.price) - parseFloat(a.price));
+        break;
+      case 'name_asc':
+        products.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      case 'name_desc':
+        products.sort((a, b) => b.name.localeCompare(a.name));
+        break;
+      case 'date_desc':
+        products.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        break;
+      case 'date_asc':
+        products.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        break;
+    }
+  }
+  
+  // Pagination
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 12;
+  const startIndex = (page - 1) * limit;
+  const endIndex = startIndex + limit;
+  
+  const paginatedProducts = products.slice(startIndex, endIndex);
+  
+  res.json({
+    products: paginatedProducts,
+    pagination: {
+      total: products.length,
+      page,
+      limit,
+      totalPages: Math.ceil(products.length / limit),
+      hasNextPage: endIndex < products.length,
+      hasPrevPage: page > 1
+    }
+  });
+});
+
+// Get single product
+app.get('/api/products/:id', (req, res) => {
+  const products = readProducts();
+  const product = products.find(p => p.id === req.params.id);
+  if (!product) return res.status(404).json({ error: 'Product not found' });
+  res.json(product);
+});
+
+// Add product (with optional image - compressed)
+app.post('/api/products', imageUpload.single('image'), compressImageMiddleware, (req, res) => {
+  const products = readProducts();
+  const { name, category, description, price, available } = req.body;
+  
+  const newProduct = {
+    id: uuidv4(),
+    name: name || 'Untitled Product',
+    category: category || 'General',
+    description: description || '',
+    price: parseFloat(price) || 0,
+    available: available === 'false' ? false : true,
+    image: req.file ? `/uploads/${req.file.filename}` : null,
+    createdAt: new Date().toISOString()
+  };
+  
+  products.push(newProduct);
+  writeProducts(products);
+  res.status(201).json(newProduct);
+});
+
+// Update product (with optional image - compressed)
+app.put('/api/products/:id', imageUpload.single('image'), compressImageMiddleware, (req, res) => {
+  const products = readProducts();
+  const index = products.findIndex(p => p.id === req.params.id);
+  if (index === -1) return res.status(404).json({ error: 'Product not found' });
+  
+  const { name, category, description, price, available } = req.body;
+  const product = products[index];
+  
+  if (name !== undefined) product.name = name;
+  if (category !== undefined) product.category = category;
+  if (description !== undefined) product.description = description;
+  if (price !== undefined) product.price = parseFloat(price);
+  if (available !== undefined) product.available = available === 'false' ? false : true;
+  if (req.file) {
+    // Delete old image if exists
+    if (product.image) {
+      const oldPath = path.join(__dirname, product.image);
+      if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+    }
+    product.image = `/uploads/${req.file.filename}`;
+  }
+  product.updatedAt = new Date().toISOString();
+  
+  products[index] = product;
+  writeProducts(products);
+  res.json(product);
+});
+
+// Delete product (updated with Prisma & socket emit)
+app.delete('/api/products/:id', async (req, res) => {
+  try {
+    const product = await deleteProduct(req.params.id);
+    if (product.image) {
+      const imgPath = path.join(__dirname, product.image);
+      if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+    }
+    emitProductsUpdated();
+    res.json({ message: 'Product deleted successfully' });
+  } catch (error) {
+    res.status(404).json({ error: 'Product not found' });
+  }
+});
+
+// ─── USER AUTHENTICATION ROUTES ───
+
+// Register
+app.post('/api/auth/register', async (req, res) => {
+  const { name, email, password, phone } = req.body;
+  
+  if (!name || !email || !password) {
+    return res.status(400).json({ error: 'Name, email and password are required' });
+  }
+  
+  const users = readUsers();
+  
+  // Check if user already exists
+  if (users.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+    return res.status(409).json({ error: 'Email already registered' });
+  }
+  
+  const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+  
+  const newUser = {
+    id: uuidv4(),
+    name,
+    email: email.toLowerCase(),
+    password: hashedPassword,
+    phone: phone || '',
+    createdAt: new Date().toISOString()
+  };
+  
+  users.push(newUser);
+  writeUsers(users);
+  
+  // Return user without password
+  const { password: _, ...userWithoutPassword } = newUser;
+  res.status(201).json({ success: true, user: userWithoutPassword });
+});
+
+// Login
+app.post('/api/auth/login', async (req, res) => {
+  const { email, password } = req.body;
+  
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password are required' });
+  }
+  
+  const users = readUsers();
+  const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  
+  if (!user) {
+    return res.status(401).json({ error: 'Invalid email or password' });
+  }
+  
+  const isValidPassword = await bcrypt.compare(password, user.password);
+  
+  if (!isValidPassword) {
+    return res.status(401).json({ error: 'Invalid email or password' });
+  }
+  
+  // Return user without password
+  const { password: _, ...userWithoutPassword } = user;
+  res.json({ success: true, user: userWithoutPassword });
+});
+
+// ─── WISHLIST ROUTES ───
+
+// Get wishlist
+app.get('/api/wishlist/:userId', (req, res) => {
+  const wishlists = readWishlists();
+  const userWishlist = wishlists[req.params.userId] || [];
+  res.json(userWishlist);
+});
+
+// Add to wishlist
+app.post('/api/wishlist/:userId', (req, res) => {
+  const { productId } = req.body;
+  const wishlists = readWishlists();
+  const userId = req.params.userId;
+  
+  if (!wishlists[userId]) wishlists[userId] = [];
+  
+  // Check if already in wishlist
+  if (wishlists[userId].includes(productId)) {
+    return res.status(409).json({ error: 'Product already in wishlist' });
+  }
+  
+  wishlists[userId].push(productId);
+  writeWishlists(wishlists);
+  res.status(201).json({ success: true, wishlist: wishlists[userId] });
+});
+
+// Remove from wishlist
+app.delete('/api/wishlist/:userId/:productId', (req, res) => {
+  const wishlists = readWishlists();
+  const userId = req.params.userId;
+  const productId = req.params.productId;
+  
+  if (!wishlists[userId]) {
+    return res.status(404).json({ error: 'Wishlist not found' });
+  }
+  
+  wishlists[userId] = wishlists[userId].filter(id => id !== productId);
+  writeWishlists(wishlists);
+  res.json({ success: true, wishlist: wishlists[userId] });
+});
+
+// ─── CART ROUTES ───
+
+// Get cart
+app.get('/api/cart/:userId', (req, res) => {
+  const carts = readCarts();
+  const userCart = carts[req.params.userId] || { items: [] };
+  res.json(userCart);
+});
+
+// Add to cart
+app.post('/api/cart/:userId', (req, res) => {
+  const { productId, quantity = 1 } = req.body;
+  const carts = readCarts();
+  const userId = req.params.userId;
+  
+  if (!carts[userId]) carts[userId] = { items: [] };
+  
+  const existingItem = carts[userId].items.find(item => item.productId === productId);
+  
+  if (existingItem) {
+    existingItem.quantity += parseInt(quantity);
+  } else {
+    carts[userId].items.push({ productId, quantity: parseInt(quantity) });
+  }
+  
+  writeCarts(carts);
+  res.status(201).json(carts[userId]);
+});
+
+// Update cart quantity
+app.put('/api/cart/:userId/:productId', (req, res) => {
+  const { quantity } = req.body;
+  const carts = readCarts();
+  const userId = req.params.userId;
+  const productId = req.params.productId;
+  
+  if (!carts[userId]) {
+    return res.status(404).json({ error: 'Cart not found' });
+  }
+  
+  const item = carts[userId].items.find(item => item.productId === productId);
+  
+  if (!item) {
+    return res.status(404).json({ error: 'Item not found in cart' });
+  }
+  
+  if (quantity <= 0) {
+    carts[userId].items = carts[userId].items.filter(item => item.productId !== productId);
+  } else {
+    item.quantity = parseInt(quantity);
+  }
+  
+  writeCarts(carts);
+  res.json(carts[userId]);
+});
+
+// Remove from cart
+app.delete('/api/cart/:userId/:productId', (req, res) => {
+  const carts = readCarts();
+  const userId = req.params.userId;
+  const productId = req.params.productId;
+  
+  if (!carts[userId]) {
+    return res.status(404).json({ error: 'Cart not found' });
+  }
+  
+  carts[userId].items = carts[userId].items.filter(item => item.productId !== productId);
+  writeCarts(carts);
+  res.json(carts[userId]);
+});
+
+// ─── ORDER ROUTES ───
+
+// Create order (checkout)
+app.post('/api/orders', async (req, res) => {
+  const { userId, deliveryAddress } = req.body;
+
+  if (!userId || !deliveryAddress) {
+    return res.status(400).json({ error: 'User ID and delivery address are required' });
+  }
+
+  const carts = readCarts();
+  const products = readProducts();
+  const users = readUsers();
+  const userCart = carts[userId];
+
+  if (!userCart || !userCart.items || userCart.items.length === 0) {
+    return res.status(400).json({ error: 'Cart is empty' });
+  }
+
+  const user = users.find(u => u.id === userId);
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
+
+  // Build order items with product details
+  let totalAmount = 0;
+  const orderItems = userCart.items.map(item => {
+    const product = products.find(p => p.id === item.productId);
+    if (!product) return null;
+    totalAmount += product.price * item.quantity;
+    return {
+      productId: item.productId,
+      name: product.name,
+      image: product.image,
+      price: product.price,
+      quantity: item.quantity
+    };
+  }).filter(Boolean);
+
+  if (orderItems.length === 0) {
+    return res.status(400).json({ error: 'No valid items in cart' });
+  }
+
+  const order = {
+    id: 'ORD-' + Date.now().toString(36).toUpperCase(),
+    userId,
+    customerName: user.name,
+    customerEmail: user.email,
+    customerPhone: user.phone || deliveryAddress.phone,
+    items: orderItems,
+    totalAmount,
+    deliveryAddress,
+    paymentMethod: 'Cash on Delivery',
+    status: 'Pending',
+    statusHistory: [
+      { status: 'Pending', timestamp: new Date().toISOString(), note: 'Order placed' }
+    ],
+    createdAt: new Date().toISOString()
+  };
+
+  const orders = readOrders();
+  orders.push(order);
+  writeOrders(orders);
+
+  // Clear cart
+  carts[userId] = { items: [] };
+  writeCarts(carts);
+
+  // Send confirmation email
+  await sendOrderConfirmationEmail(user.email, order);
+
+  res.status(201).json({ success: true, order });
+});
+
+// Get orders for a user
+app.get('/api/orders/user/:userId', (req, res) => {
+  const orders = readOrders();
+  const userOrders = orders
+    .filter(o => o.userId === req.params.userId)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  res.json(userOrders);
+});
+
+// Get single order
+app.get('/api/orders/:orderId', (req, res) => {
+  const orders = readOrders();
+  const order = orders.find(o => o.id === req.params.orderId);
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  res.json(order);
+});
+
+// Get all orders (admin)
+app.get('/api/orders', (req, res) => {
+  const orders = readOrders();
+  res.json(orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
+});
+
+// Update order status (updated with Prisma & socket emit)
+app.put('/api/orders/:orderId/status', async (req, res) => {
+  try {
+    const { status, note } = req.body;
+    const validStatuses = ['Pending', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
+    if (!status || !validStatuses.includes(status)) {
+      return res.status(400).json({ error: 'Invalid status' });
+    }
+
+    const order = await updateOrderStatus(req.params.orderId, status, note || `Status updated to ${status}`);
+    emitOrdersUpdated();
+    res.json({ success: true, order });
+  } catch (error) {
+    res.status(404).json({ error: 'Order not found' });
+  }
+});
+
+// Admin login (unchanged)
+app.post('/api/login', (req, res) => {
+  const { username, password } = req.body;
+  if (username === ADMIN_USER && password === ADMIN_PASS) {
+    res.json({ success: true, token: 'aviru-admin-token-2024' });
+  } else {
+    res.status(401).json({ success: false, error: 'Invalid credentials' });
+  }
+});
+
+// ===== NEW BULK OPERATIONS & EXPORTS =====
+
+// 1. BULK DELETE PRODUCTS
+app.post('/api/products/bulk-delete', async (req, res) => {
+  try {
+    const { ids } = req.body; // Array of product IDs
+    if (!Array.isArray(ids) || ids.length === 0) {
+      return res.status(400).json({ error: 'Product IDs array required' });
+    }
+
+    // Delete multiple products using Prisma
+    const deletedIds = await prisma.$transaction(
+      ids.map(id => prisma.product.delete({ where: { id } }).catch(() => null))
+    );
+
+    // Clean up images
+    const products = await prisma.product.findMany({ where: { id: { in: ids } } });
+    for (const product of products) {
+      if (product.image) {
+        const imgPath = path.join(__dirname, product.image);
+        if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+      }
+    }
+
+    res.json({ success: true, deletedCount: deletedIds.filter(Boolean).length });
+  } catch (error) {
+    console.error('Bulk delete error:', error);
+    res.status(500).json({ error: 'Failed to delete products' });
+  }
+});
+
+// 2. BULK UPDATE PRODUCTS
+app.post('/api/products/bulk-update', async (req, res) => {
+  try {
+    const { updates } = req.body; // Array of {id, price?, available?, category?}
+    if (!Array.isArray(updates) || updates.length === 0) {
+      return res.status(400).json({ error: 'Updates array required' });
+    }
+
+    const results = await prisma.$transaction(
+      updates.map(update => 
+        prisma.product.update({ 
+          where: { id: update.id }, 
+          data: update 
+        }).catch(() => null)
+      )
+    );
+
+    res.json({ success: true, updatedCount: results.filter(Boolean).length });
+  } catch (error) {
+    console.error('Bulk update error:', error);
+    res.status(500).json({ error: 'Failed to update products' });
+  }
+});
+
+// 3. BULK UPDATE ORDERS STATUS
+app.post('/api/orders/bulk-status', async (req, res) => {
+  try {
+    const { ids, status, note } = req.body;
+    if (!Array.isArray(ids) || ids.length === 0 || !status) {
+      return res.status(400).json({ error: 'Order IDs and status required' });
+    }
+
+    const validStatuses = ['Pending', 'Processing', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
+    if (!validStatuses.includes(status)) {
+      return res.status(400).json({ error: 'Invalid status' });
+    }
+
+    const results = await prisma.$transaction(
+      ids.map(id => 
+        prisma.order.updateMany({
+          where: { id },
+          data: {
+            status,
+            statusHistory: {
+              push: { status, timestamp: new Date().toISOString(), note: note || `Bulk updated to ${status}` }
+            }
+          }
+        }).catch(() => null)
+      )
+    );
+
+    res.json({ success: true, updatedCount: results.length });
+  } catch (error) {
+    console.error('Bulk status update error:', error);
+    res.status(500).json({ error: 'Failed to update orders' });
+  }
+});
+
+// Error handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ error: err.message || 'Internal Server Error' });
+});
+
+app.listen(PORT, () => {
+  console.log(`AVIRU INDUSTRY server running at http://localhost:${PORT}`);
+  console.log(`Admin Panel: http://localhost:${PORT}/admin.html`);
+});

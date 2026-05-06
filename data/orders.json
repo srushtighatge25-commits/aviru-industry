@@ -1,0 +1,292 @@
+[
+  {
+    "id": "ORD-MOGY8U80",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "c3da7942-6d76-4aee-a096-d1251f831b91",
+        "name": "Study Table ",
+        "image": "/uploads/b3b242db-69be-494b-94f3-2bf5f66fe062-Study Table.webp",
+        "price": 10990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 10990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-27T08:42:44.352Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Processing",
+        "timestamp": "2026-04-27T08:50:29.853Z",
+        "note": "Status updated to Processing"
+      },
+      {
+        "status": "Shipped",
+        "timestamp": "2026-04-27T08:51:07.695Z",
+        "note": "Status updated to Shipped"
+      },
+      {
+        "status": "Out for Delivery",
+        "timestamp": "2026-04-27T08:51:12.251Z",
+        "note": "Status updated to Out for Delivery"
+      },
+      {
+        "status": "Delivered",
+        "timestamp": "2026-04-27T08:51:18.342Z",
+        "note": "Status updated to Delivered"
+      }
+    ],
+    "createdAt": "2026-04-27T08:42:44.352Z",
+    "updatedAt": "2026-04-27T08:51:18.342Z"
+  },
+  {
+    "id": "ORD-MOGZDR49",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "dad4be6d-5ffb-48f0-839c-750df682907c",
+        "name": "Dining Table ",
+        "image": "/uploads/f0a071fc-1db0-43b9-b6ec-234b4e428274-Dining Table.webp",
+        "price": 23990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 23990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-27T09:14:33.225Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Processing",
+        "timestamp": "2026-04-27T09:16:00.052Z",
+        "note": "Status updated to Processing"
+      },
+      {
+        "status": "Shipped",
+        "timestamp": "2026-04-27T09:16:02.871Z",
+        "note": "Status updated to Shipped"
+      },
+      {
+        "status": "Out for Delivery",
+        "timestamp": "2026-04-27T09:16:05.371Z",
+        "note": "Status updated to Out for Delivery"
+      },
+      {
+        "status": "Delivered",
+        "timestamp": "2026-04-27T09:16:09.096Z",
+        "note": "Status updated to Delivered"
+      },
+      {
+        "status": "Delivered",
+        "timestamp": "2026-04-29T10:07:34.821Z",
+        "note": "Status updated to Delivered"
+      }
+    ],
+    "createdAt": "2026-04-27T09:14:33.225Z",
+    "updatedAt": "2026-04-29T10:07:34.821Z"
+  },
+  {
+    "id": "ORD-MOGZOXTW",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "c3da7942-6d76-4aee-a096-d1251f831b91",
+        "name": "Study Table ",
+        "image": "/uploads/b3b242db-69be-494b-94f3-2bf5f66fe062-Study Table.webp",
+        "price": 10990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 10990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Cancelled",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-27T09:23:15.140Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Cancelled",
+        "timestamp": "2026-04-27T09:30:34.783Z",
+        "note": "Status updated to Cancelled"
+      }
+    ],
+    "createdAt": "2026-04-27T09:23:15.140Z",
+    "updatedAt": "2026-04-27T09:30:34.783Z"
+  },
+  {
+    "id": "ORD-MOGZW5SB",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "dad4be6d-5ffb-48f0-839c-750df682907c",
+        "name": "Dining Table ",
+        "image": "/uploads/f0a071fc-1db0-43b9-b6ec-234b4e428274-Dining Table.webp",
+        "price": 23990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 23990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Cancelled",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-27T09:28:52.043Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Cancelled",
+        "timestamp": "2026-04-27T09:30:25.756Z",
+        "note": "Status updated to Cancelled"
+      }
+    ],
+    "createdAt": "2026-04-27T09:28:52.043Z",
+    "updatedAt": "2026-04-27T09:30:25.756Z"
+  },
+  {
+    "id": "ORD-MOI8G316",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "c3da7942-6d76-4aee-a096-d1251f831b91",
+        "name": "Study Table ",
+        "image": "/uploads/b3b242db-69be-494b-94f3-2bf5f66fe062-Study Table.webp",
+        "price": 10990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 10990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Cancelled",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-28T06:16:04.698Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Cancelled",
+        "timestamp": "2026-04-28T06:16:26.971Z",
+        "note": "Status updated to Cancelled"
+      }
+    ],
+    "createdAt": "2026-04-28T06:16:04.698Z",
+    "updatedAt": "2026-04-28T06:16:26.971Z"
+  },
+  {
+    "id": "ORD-MOIFX12M",
+    "userId": "a171194b-ee47-4984-910d-b26a0300bf62",
+    "customerName": "Srushti Ghatge",
+    "customerEmail": "srushtighatge25@gmail.com",
+    "customerPhone": "+917666757418",
+    "items": [
+      {
+        "productId": "dad4be6d-5ffb-48f0-839c-750df682907c",
+        "name": "Dining Table ",
+        "image": "/uploads/f0a071fc-1db0-43b9-b6ec-234b4e428274-Dining Table.webp",
+        "price": 23990,
+        "quantity": 1
+      }
+    ],
+    "totalAmount": 23990,
+    "deliveryAddress": {
+      "fullName": "Srushti Ghatge",
+      "phone": "+917666757418",
+      "address": "Bapusaheb maharaj chowk ,Ghatge lane",
+      "city": "Taluka Kagal District Kolhapur",
+      "pincode": "416216"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "status": "Delivered",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-28T09:45:12.622Z",
+        "note": "Order placed"
+      },
+      {
+        "status": "Delivered",
+        "timestamp": "2026-04-28T09:48:09.653Z",
+        "note": "Status updated to Delivered"
+      },
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-28T09:54:27.781Z",
+        "note": "Status updated to Pending"
+      },
+      {
+        "status": "Pending",
+        "timestamp": "2026-05-02T16:22:59.147Z",
+        "note": "Status updated to Pending"
+      },
+      {
+        "status": "Delivered",
+        "timestamp": "2026-05-02T16:23:03.909Z",
+        "note": "Status updated to Delivered"
+      }
+    ],
+    "createdAt": "2026-04-28T09:45:12.622Z",
+    "updatedAt": "2026-05-02T16:23:03.909Z"
+  }
+]

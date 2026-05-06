@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVIRU INDUSTRY - Premium Furniture & Lumbers</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+<a href="#" class="logo">
+        <img class="logo-img" src="./images/logo.jpg" alt="AVIRU Industry Logo">
+        <i class="fas fa-couch"></i>
+        <span>AVIRU</span> INDUSTRY
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-actions">
+          <button class="nav-icon-btn" id="wishlistBtn" title="Wishlist">
+            <i class="fas fa-heart"></i>
+            <span class="nav-badge" id="wishlistCount">0</span>
+          </button>
+          <button class="nav-icon-btn" id="cartBtn" title="Cart">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="nav-badge" id="cartCount">0</span>
+          </button>
+          <div class="user-menu" id="userMenu">
+            <button class="nav-icon-btn" id="userBtn" title="Account">
+              <i class="fas fa-user"></i>
+            </button>
+            <div class="user-dropdown" id="userDropdown">
+              <div class="user-dropdown-header" id="userDropdownHeader">
+                <i class="fas fa-user-circle"></i>
+                <span>Guest</span>
+              </div>
+              <div class="user-dropdown-links">
+                <a href="#" id="loginLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" id="registerLink"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="#" id="ordersLink" style="display:none;"><i class="fas fa-box"></i> My Orders</a>
+                <a href="#" id="logoutLink" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="admin.html" class="admin-btn" target="_blank"><i class="fas fa-lock"></i> Admin</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="aurora-container" id="auroraContainer"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Crafting Excellence in <span>Wood & Furniture</span></h1>
+      <p class="hero-subtitle">Premium quality furniture and lumber solutions for homes, offices, and industries since 1995.</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary">Explore Products</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <a href="#about"><i class="fas fa-chevron-down"></i></a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Us</span>
+        <h2 class="section-title">Building Trust Through <span>Quality</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-image">
+          <div class="image-frame">
+            <div class="about-img-placeholder">
+              <i class="fas fa-industry"></i>
+            </div>
+          </div>
+          <div class="experience-badge">
+            <span class="years">25+</span>
+            <span class="text">Years of<br>Excellence</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <h3>Your Trusted Partner in Furniture & Lumbers</h3>
+          <p>AVIRU INDUSTRY has been a leading manufacturer and supplier of premium furniture and lumber products. Our commitment to quality craftsmanship and customer satisfaction has made us a trusted name in the industry.</p>
+          <ul class="about-features">
+            <li><i class="fas fa-check-circle"></i> Premium Quality Materials</li>
+            <li><i class="fas fa-check-circle"></i> Custom Design Solutions</li>
+            <li><i class="fas fa-check-circle"></i> Competitive Pricing</li>
+            <li><i class="fas fa-check-circle"></i> On-Time Delivery</li>
+            <li><i class="fas fa-check-circle"></i> After-Sales Support</li>
+          </ul>
+          <div class="about-stats">
+            <div class="stat-item">
+              <h4>500+</h4>
+              <p>Projects Completed</p>
+            </div>
+            <div class="stat-item">
+              <h4>200+</h4>
+              <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+              <h4>50+</h4>
+              <p>Expert Craftsmen</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section id="categories" class="categories">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Categories</span>
+        <h2 class="section-title">Our <span>Product Range</span></h2>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" data-category="All">
+          <div class="category-icon"><i class="fas fa-th-large"></i></div>
+          <h3>All Products</h3>
+          <p>Browse complete catalog</p>
+        </div>
+        <div class="category-card" data-category="Living Room">
+          <div class="category-icon"><i class="fas fa-couch"></i></div>
+          <h3>Living Room</h3>
+          <p>Sofas, Tables, Cabinets</p>
+        </div>
+        <div class="category-card" data-category="Bedroom">
+          <div class="category-icon"><i class="fas fa-bed"></i></div>
+          <h3>Bedroom</h3>
+          <p>Beds, Wardrobes, Dressers</p>
+        </div>
+        <div class="category-card" data-category="Office">
+          <div class="category-icon"><i class="fas fa-chair"></i></div>
+          <h3>Office Furniture</h3>
+          <p>Desks, Chairs, Partitions</p>
+        </div>
+        <div class="category-card" data-category="Lumber">
+          <div class="category-icon"><i class="fas fa-tree"></i></div>
+          <h3>Lumber & Logs</h3>
+          <p>Timber, Planks, Boards</p>
+        </div>
+        <div class="category-card" data-category="Outdoor">
+          <div class="category-icon"><i class="fas fa-umbrella-beach"></i></div>
+          <h3>Outdoor</h3>
+          <p>Garden, Patio, Balcony</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="products">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Products</span>
+        <h2 class="section-title">Featured <span>Collection</span></h2>
+      </div>
+      
+<!-- Filters & Sort -->
+      <div class="product-filters">
+        <button class="filter-btn active" data-filter="All">All</button>
+        <button class="filter-btn" data-filter="Living Room">Living Room</button>
+        <button class="filter-btn" data-filter="Bedroom">Bedroom</button>
+        <button class="filter-btn" data-filter="Office">Office</button>
+        <button class="filter-btn" data-filter="Lumber">Lumber</button>
+        <button class="filter-btn" data-filter="Outdoor">Outdoor</button>
+        <div class="sort-dropdown">
+          <select id="sortSelect" class="sort-select">
+            <option value="date_desc">Newest First</option>
+            <option value="date_asc">Oldest First</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="name_asc">Name: A to Z</option>
+            <option value="name_desc">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+
+<!-- Search -->
+      <div class="product-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search products...">
+      </div>
+
+      <!-- Price Filter -->
+      <div class="price-filter">
+        <div class="price-filter-label">
+          <i class="fas fa-tags"></i>
+          <span>Price Range</span>
+        </div>
+        <div class="price-filter-inputs">
+          <div class="price-input-group">
+            <span class="price-currency">₹</span>
+            <input type="number" id="minPriceInput" placeholder="Min" min="0">
+          </div>
+          <span class="price-filter-separator">to</span>
+          <div class="price-input-group">
+            <span class="price-currency">₹</span>
+            <input type="number" id="maxPriceInput" placeholder="Max" min="0">
+          </div>
+          <button class="price-filter-btn" id="applyPriceFilter">
+            <i class="fas fa-filter"></i> Apply
+          </button>
+          <button class="price-filter-clear" id="clearPriceFilter" style="display: none;">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Products loaded dynamically -->
+      </div>
+
+<!-- No Products Message -->
+      <div class="no-products" id="noProducts" style="display:none;">
+        <i class="fas fa-box-open"></i>
+        <h3>No products found</h3>
+        <p>Check back later for new arrivals.</p>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" style="display:none;">
+        <button class="pagination-btn" id="prevPage" disabled>
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span class="pagination-info" id="paginationInfo">
+          Page <span id="currentPage">1</span> of <span id="totalPages">1</span>
+        </span>
+        <button class="pagination-btn" id="nextPage" disabled>
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+<!-- Why Choose Us -->
+  <section class="why-us">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Why Us</span>
+        <h2 class="section-title">What Makes Us <span>Different</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-gem"></i></div>
+          <h3>Premium Quality</h3>
+          <p>We use only the finest wood and materials, ensuring every piece is built to last for generations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+          <h3>Custom Designs</h3>
+          <p>Tailor-made furniture solutions designed to match your unique style and space requirements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+          <h3>Best Prices</h3>
+          <p>Direct from manufacturer pricing ensures you get the best value for your investment.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-truck"></i></div>
+          <h3>Fast Delivery</h3>
+          <p>Efficient logistics network ensures your furniture reaches you on time, every time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Get In <span>Touch</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>Visit Us</h3>
+            <p>1332/cAnant Roto Kagal murgud road,Kagal<br>Kolhapur, Maharashtra 400001</p>
+          </div>
+          <div class="contact-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Call Us</h3>
+            <p>+91 96048 84466</p>
+          </div>
+          <div class="contact-card">
+            <i class="fas fa-envelope"></i>
+            <h3>Email Us</h3>
+            <p>yugandharaghatage@gmail.com<br>sales@aviruindustry.com</p>
+          </div>
+          <div class="contact-card">
+            <i class="fas fa-clock"></i>
+            <h3>Working Hours</h3>
+            <p>Tue - Sun: 9:00 AM - 7:00 PM<br>Monday: Closed</p>
+          </div>
+        </div>
+        <div class="contact-form-wrapper">
+          <form class="contact-form" id="contactForm">
+            <h3>Send Us a Message</h3>
+            <div class="form-group">
+              <input type="text" id="cName" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" id="cEmail" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <input type="tel" id="cPhone" placeholder="Phone Number">
+            </div>
+            <div class="form-group">
+              <textarea id="cMessage" rows="4" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+      <a href="#" class="logo">
+              <img class="logo-img" src="./images/logo.jpg" alt="AVIRU Industry Logo">
+              <i class="fas fa-couch"></i>
+              <span>AVIRU</span> INDUSTRY
+            </a>
+            <p>Premium furniture and lumber solutions crafted with passion and precision since 1995.</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="admin.html">Admin Login</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#products">Living Room</a></li>
+              <li><a href="#products">Bedroom</a></li>
+              <li><a href="#products">Office</a></li>
+              <li><a href="#products">Lumber & Logs</a></li>
+              <li><a href="#products">Outdoor</a></li>
+            </ul>
+          </div>
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe for latest updates and offers.</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" placeholder="Your email address" required>
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 AVIRU INDUSTRY. All Rights Reserved.</p>
+        <p>Crafted with <i class="fas fa-heart"></i> for excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Product Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal" id="authModal">
+    <div class="modal-content auth-modal-content">
+      <button class="modal-close" id="authModalClose"><i class="fas fa-times"></i></button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Login</button>
+        <button class="auth-tab" data-tab="register">Register</button>
+      </div>
+      <div class="auth-body">
+        <!-- Login Form -->
+        <form class="auth-form" id="loginForm">
+          <h3>Welcome Back</h3>
+          <p>Sign in to access your wishlist and cart</p>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          <div class="auth-error" id="loginError"></div>
+        </form>
+        <!-- Register Form -->
+        <form class="auth-form" id="registerForm" style="display:none;">
+          <h3>Create Account</h3>
+          <p>Join us for a better shopping experience</p>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="regEmail" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="regPhone" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          <div class="auth-error" id="registerError"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+      <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-sidebar-body" id="cartBody">
+      <div class="cart-empty">
+        <i class="fas fa-shopping-basket"></i>
+        <p>Your cart is empty</p>
+        <span>Add some products to get started</span>
+      </div>
+    </div>
+    <div class="cart-sidebar-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Wishlist Sidebar -->
+  <div class="cart-sidebar wishlist-sidebar" id="wishlistSidebar">
+    <div class="cart-sidebar-header">
+      <h3><i class="fas fa-heart"></i> Your Wishlist</h3>
+      <button class="cart-close" id="wishlistClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-sidebar-body" id="wishlistBody">
+      <div class="cart-empty">
+        <i class="fas fa-heart-broken"></i>
+        <p>Your wishlist is empty</p>
+        <span>Save products you love</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content checkout-modal-content">
+      <button class="modal-close" id="checkoutModalClose"><i class="fas fa-times"></i></button>
+      <div class="checkout-body">
+        <h3><i class="fas fa-truck"></i> Checkout</h3>
+        <p class="checkout-subtitle">Complete your order with Cash on Delivery</p>
+        
+        <div class="checkout-cart-summary" id="checkoutCartSummary">
+          <!-- Dynamic cart summary -->
+        </div>
+        
+        <form class="checkout-form" id="checkoutForm">
+          <h4>Delivery Details</h4>
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="coName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="coPhone" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address *</label>
+            <textarea id="coAddress" rows="3" placeholder="House no, Street, Landmark..." required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" id="coCity" placeholder="City" required>
+            </div>
+            <div class="form-group">
+              <label>Pincode *</label>
+              <input type="text" id="coPincode" placeholder="400001" required>
+            </div>
+          </div>
+          
+          <h4>Payment Method</h4>
+          <div class="payment-option">
+            <div class="payment-card active">
+              <i class="fas fa-money-bill-wave"></i>
+              <span>Cash on Delivery</span>
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+          
+          <div class="checkout-total-row">
+            <span>Total Amount:</span>
+            <span id="checkoutTotal">₹0</span>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full" id="placeOrderBtn">
+            <i class="fas fa-check"></i> Place Order
+          </button>
+          <div class="checkout-error" id="checkoutError"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal" id="orderSuccessModal">
+    <div class="modal-content success-modal-content">
+      <div class="success-body">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Order Placed Successfully!</h3>
+        <p>Thank you for shopping with AVIRU INDUSTRY.</p>
+        <div class="success-order-details" id="successOrderDetails">
+          <!-- Dynamic order details -->
+        </div>
+        <div class="success-actions">
+          <button class="btn btn-primary" onclick="closeOrderSuccess(); openOrdersModal();"><i class="fas fa-box"></i> View My Orders</button>
+          <button class="btn btn-outline" onclick="closeOrderSuccess()">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders History Modal -->
+  <div class="modal" id="ordersModal">
+    <div class="modal-content orders-modal-content">
+      <button class="modal-close" id="ordersModalClose"><i class="fas fa-times"></i></button>
+      <div class="orders-body">
+        <h3><i class="fas fa-box"></i> My Orders</h3>
+        <div class="orders-list" id="ordersList">
+          <div class="orders-empty">
+            <i class="fas fa-box-open"></i>
+            <p>No orders yet</p>
+            <span>Your order history will appear here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal" id="trackingModal">
+    <div class="modal-content tracking-modal-content">
+      <button class="modal-close" id="trackingModalClose"><i class="fas fa-times"></i></button>
+      <div class="tracking-body" id="trackingBody">
+        <!-- Dynamic tracking content -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/aurora.js"></script>
+</body>
+</html>
+

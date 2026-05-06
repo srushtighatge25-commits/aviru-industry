@@ -1,0 +1,510 @@
+================================================================================
+                    AVIRU INDUSTRY - WEBSITE APPLICATION REPORT
+================================================================================
+Generated Date: April 2026
+Project Path: c:/Users/srush/OneDrive/Desktop/AD Project
+================================================================================
+
+1. EXECUTIVE SUMMARY
+================================================================================
+AVIRU INDUSTRY is a full-stack e-commerce web application for a furniture and 
+lumber business. It features a customer-facing storefront with product browsing,
+user authentication, wishlist, shopping cart, and checkout functionality. It also
+includes a secure admin control panel for product and order management. The 
+application uses a Node.js/Express backend with JSON file-based data storage.
+
+CURRENT STATUS: Active with real user data and at least one completed order.
+
+================================================================================
+
+2. TECHNOLOGY STACK
+================================================================================
+BACKEND:
+  - Runtime: Node.js
+  - Framework: Express.js v4.18.2
+  - File Uploads: Multer v1.4.5-lts.1 (max 5MB, images only)
+  - Password Hashing: bcryptjs v3.0.3
+  - Email Service: Nodemailer v6.9.7 (SMTP configurable)
+  - CORS: cors v2.8.5
+  - Body Parsing: body-parser v1.20.2 (built-in Express parser also used)
+  - Unique IDs: uuid v9.0.0
+
+FRONTEND:
+  - HTML5 (semantic structure)
+  - CSS3 with CSS Variables for theming
+  - Vanilla JavaScript (ES6+)
+  - Font Awesome 6.4.0 for icons
+  - Google Fonts (Poppins family)
+  - Aurora.js module for animated hero background effects
+
+DATA STORAGE:
+  - JSON file-based database (no SQL database required)
+  - Files stored in /data/ directory:
+      * products.json
+      * users.json
+      * carts.json
+      * wishlists.json
+      * orders.json
+  - Uploaded product images stored in /uploads/ directory
+
+================================================================================
+
+3. PROJECT STRUCTURE
+================================================================================
+AD Project/
+├── server.js                 # Main Express server & API routes
+├── package.json              # Dependencies & scripts
+├── package-lock.json         # Locked dependency versions
+├── README.md                 # Documentation
+├── TODO.md                   # Task tracking
+├── Website_Report.txt        # This report
+├── data/
+│   ├── products.json         # Product catalog
+│   ├── users.json            # Registered customer accounts
+│   ├── carts.json            # Shopping carts per user
+│   ├── wishlists.json        # Wishlists per user
+│   └── orders.json           # Order records
+├── uploads/                  # Product image storage
+│   ├── b3b242db-...-Study Table.webp
+│   └── f0a071fc-...-Dining Table.webp
+└── public/                   # Static frontend assets
+    ├── index.html            # Customer website
+    ├── admin.html            # Admin control panel
+    ├── css/
+    │   ├── style.css         # Main website styles
+    │   └── admin.css         # Admin panel styles
+    └── js/
+        ├── main.js           # Customer site functionality
+        ├── admin.js          # Admin panel functionality
+        └── aurora.js         # Hero animation effects
+
+================================================================================
+
+4. APPLICATION FEATURES
+================================================================================
+
+4.1 CUSTOMER-FACING WEBSITE (index.html)
+----------------------------------------
+NAVIGATION & HEADER:
+  - Fixed top navbar with smooth scroll navigation
+  - Logo with Font Awesome icon branding
+  - Mobile-responsive hamburger menu
+  - Active section highlighting on scroll
+
+HERO SECTION:
+  - Aurora animation background (via aurora.js module)
+  - Overlay gradient for text readability
+  - Animated scroll-down indicator
+  - Two call-to-action buttons
+
+ABOUT SECTION:
+  - Company story and statistics
+  - Feature list with icons
+  - Stats display (500+ Projects, 200+ Clients, 50+ Craftsmen)
+  - Experience badge (25+ Years)
+
+CATEGORIES SECTION:
+  - 6 interactive category cards:
+      * All Products
+      * Living Room
+      * Bedroom
+      * Office Furniture
+      * Lumber & Logs
+      * Outdoor
+
+PRODUCTS SECTION:
+  - Dynamic product grid loaded from API
+  - Category filter buttons
+  - Real-time search by name, category, or description
+  - Product cards with:
+      * Image display with lazy loading
+      * Availability badge (In Stock / Out of Stock)
+      * Wishlist toggle button
+      * Add to cart / quantity controls
+      * Quick view button
+  - "No products found" fallback message
+
+PRODUCT MODAL:
+  - Detailed product view overlay
+  - Large product image
+  - Full description and pricing
+  - Status indicator
+  - Wishlist and cart actions with quantity controls
+  - "Enquire Now" link to contact section
+
+WHY CHOOSE US SECTION:
+  - 4 feature cards with icons:
+      * Premium Quality
+      * Custom Designs
+      * Best Prices
+      * Fast Delivery
+
+CONTACT SECTION:
+  - 4 contact info cards (Address, Phone, Email, Hours)
+  - Functional contact form with validation
+  - Inquiry submission notification
+
+FOOTER:
+  - Brand info with social links (Facebook, Instagram, LinkedIn, WhatsApp)
+  - Quick links
+  - Category links
+  - Newsletter subscription form
+
+USER AUTHENTICATION:
+  - Registration form (Name, Email, Phone, Password)
+  - Login form (Email, Password)
+  - Password hashing with bcrypt (salt rounds: 10)
+  - User session stored in localStorage
+  - Dropdown user menu (Guest vs Logged-in states)
+
+WISHLIST:
+  - Sidebar panel accessible from navbar
+  - Add/remove products to personal wishlist
+  - Move items from wishlist to cart
+  - Badge count in navbar
+  - Requires user login
+
+SHOPPING CART:
+  - Sidebar panel accessible from navbar
+  - Add/remove/update quantities
+  - Real-time total calculation
+  - Quantity increment/decrement controls
+  - Badge count in navbar
+  - Requires user login
+
+CHECKOUT:
+  - Modal checkout form
+  - Order summary display
+  - Delivery address collection:
+      * Full Name, Phone, Address, City, Pincode
+  - Cash on Delivery payment method
+  - Order validation and placement
+  - Success confirmation with order details
+
+ORDERS & TRACKING:
+  - Order history modal
+  - Order cards with items, totals, and status
+  - Visual order tracking timeline:
+      * Pending -> Processing -> Shipped -> Out for Delivery -> Delivered
+  - Status history with timestamps
+  - Track order button for each order
+
+SCROLL TO TOP:
+  - Floating button appears after 500px scroll
+
+NOTIFICATIONS:
+  - Toast notifications for user actions
+  - Auto-dismiss after 3 seconds
+
+4.2 ADMIN CONTROL PANEL (admin.html)
+------------------------------------
+LOGIN SCREEN:
+  - Secure login form
+  - Default credentials: admin / admin123
+  - Token-based authentication (stored in localStorage)
+  - Error handling for invalid credentials
+
+DASHBOARD SIDEBAR:
+  - Collapsible mobile sidebar
+  - Navigation sections:
+      * Products Management
+      * Add Product
+      * Orders Management
+      * View Website (external link)
+  - Logout button
+
+PRODUCTS MANAGEMENT:
+  - Statistics cards (Total, Available, Unavailable)
+  - Searchable products table with:
+      * Thumbnail image
+      * Product name
+      * Category
+      * Price (INR format)
+      * Status badge
+      * Edit/Delete action buttons
+  - Empty state for no products
+
+ADD PRODUCT:
+  - Form with fields:
+      * Product Name (required)
+      * Category dropdown (7 options)
+      * Price in INR (required)
+      * Availability toggle
+      * Description textarea
+      * Image upload (drag/drop or click, max 5MB)
+  - Image preview before upload
+  - Save/Cancel actions
+
+EDIT PRODUCT:
+  - Pre-populated form with current product data
+  - Option to change or keep existing image
+  - Update/Cancel actions
+
+DELETE PRODUCT:
+  - Confirmation modal to prevent accidental deletion
+  - Automatic cleanup of associated image files
+  - Success feedback
+
+ORDERS MANAGEMENT:
+  - Statistics cards (Total, Pending, Delivered)
+  - Searchable orders table with:
+      * Order ID
+      * Customer name & email
+      * Item count
+      * Total amount
+      * Order date
+      * Status badge
+      * View details action
+
+ORDER DETAIL VIEW:
+  - Customer information
+  - Delivery address
+  - Itemized order list with images
+  - Status update dropdown (6 statuses)
+  - Status history timeline
+  - Total amount display
+
+TOAST NOTIFICATIONS:
+  - Success and error variants
+  - Auto-dismiss after 3 seconds
+
+================================================================================
+
+5. API ENDPOINTS
+================================================================================
+
+PRODUCTS:
+  GET    /api/products              - Get all products
+  GET    /api/products/:id          - Get single product
+  POST   /api/products              - Add new product (multipart/form-data)
+  PUT    /api/products/:id          - Update product (multipart/form-data)
+  DELETE /api/products/:id          - Delete product (removes image file)
+
+AUTHENTICATION:
+  POST   /api/auth/register         - Customer registration
+  POST   /api/auth/login            - Customer login
+  POST   /api/login                 - Admin login
+
+WISHLIST:
+  GET    /api/wishlist/:userId      - Get user's wishlist
+  POST   /api/wishlist/:userId      - Add product to wishlist
+  DELETE /api/wishlist/:userId/:productId - Remove from wishlist
+
+CART:
+  GET    /api/cart/:userId          - Get user's cart
+  POST   /api/cart/:userId          - Add item to cart
+  PUT    /api/cart/:userId/:productId - Update item quantity
+  DELETE /api/cart/:userId/:productId - Remove item from cart
+
+ORDERS:
+  POST   /api/orders                - Create order from cart (checkout)
+  GET    /api/orders                - Get all orders (admin)
+  GET    /api/orders/user/:userId   - Get user's orders
+  GET    /api/orders/:orderId       - Get single order details
+  PUT    /api/orders/:orderId/status - Update order status (admin)
+
+STATIC FILES:
+  GET    /                          - Serves public/index.html
+  GET    /admin.html                - Serves admin panel
+  GET    /uploads/*                 - Serves uploaded product images
+
+================================================================================
+
+6. CURRENT DATA STATE
+================================================================================
+
+REGISTERED USERS: 1
+  - Srushti Ghatge
+    Email: srushtighatge25@gmail.com
+    Phone: +917666757418
+    User ID: a171194b-ee47-4984-910d-b26a0300bf62
+    Created: April 25, 2026
+
+PRODUCTS IN CATALOG: 2
+  1. Dining Table
+     - Category: Dining
+     - Price: Rs. 23,990
+     - Status: Available
+     - Description: 4-Seater Dining Set with Rubberwood construction, 
+       Engineered wood support, fabric upholstery, flower cut-out backrest 
+       design, melamine finish
+     - Image: Uploaded (Dining Table.webp)
+     - Created: April 26, 2026
+
+  2. Study Table
+     - Category: Office
+     - Price: Rs. 10,990
+     - Status: Available
+     - Description: Modern look with rich brown melamine finish, three 
+       spacious drawers, convenient shelf, sturdy engineered wood
+     - Image: Uploaded (Study Table.webp)
+     - Created: April 26, 2026
+     - Updated: April 27, 2026
+
+ORDERS PLACED: 1
+  Order ID: ORD-MOGY8U80
+  Customer: Srushti Ghatge
+  Email: srushtighatge25@gmail.com
+  Phone: +917666757418
+  Items: 1x Study Table (Rs. 10,990)
+  Total: Rs. 10,990
+  Payment: Cash on Delivery
+  Status: Pending
+  Delivery Address:
+    - Bapusaheb maharaj chowk, Ghatge lane
+    - Taluka Kagal District Kolhapur
+    - PIN: 416216
+  Placed: April 27, 2026
+
+WISHLISTS: 1 user registered, currently empty
+CARTS: 1 user registered, currently empty (order was placed)
+
+UPLOADED IMAGES: 2 files
+  - b3b242db-69be-494b-94f3-2bf5f66fe062-Study Table.webp
+  - f0a071fc-1db0-43b9-b6ec-234b4e428274-Dining Table.webp
+
+================================================================================
+
+7. SECURITY OVERVIEW
+================================================================================
+STRENGTHS:
+  - Customer passwords hashed with bcrypt (salt rounds: 10)
+  - Admin token authentication for dashboard access
+  - Image file type validation (images only)
+  - Image file size limit (5MB maximum)
+  - CORS enabled for cross-origin requests
+
+AREAS REQUIRING ATTENTION:
+  - Admin credentials hardcoded in server.js (admin / admin123)
+  - JWT not used - simple string token for admin auth
+  - No rate limiting on API endpoints
+  - No input sanitization beyond basic required field checks
+  - Email SMTP credentials rely on environment variables (fallback empty)
+  - No HTTPS enforcement configured
+  - JSON files readable if server misconfigured
+
+================================================================================
+
+8. THEME & DESIGN SYSTEM
+================================================================================
+PRIMARY COLORS (CSS Variables):
+  --primary: #1e3a8a       (Main blue)
+  --primary-light: #3b82f6 (Light blue)
+  --primary-dark: #172554  (Dark blue)
+  --accent: #f59e0b        (Orange accent)
+
+TYPOGRAPHY:
+  - Primary Font: Poppins (Google Fonts)
+  - Weights: 300, 400, 500, 600, 700, 800
+
+DESIGN CHARACTERISTICS:
+  - Modern blue-themed professional appearance
+  - Card-based layouts
+  - Rounded corners (8px-12px typical)
+  - Subtle shadows and hover effects
+  - Responsive grid layouts
+  - Mobile-first responsive design
+
+================================================================================
+
+9. SERVER CONFIGURATION
+================================================================================
+  - Port: 3000 (configurable via PORT environment variable)
+  - Static file serving from /public directory
+  - Uploads served from /uploads route
+  - JSON body parsing enabled
+  - URL-encoded body parsing enabled
+  - Data directory auto-created if missing
+  - JSON data files auto-initialized if missing
+
+START COMMANDS:
+  npm start      - Production mode (node server.js)
+  npm run dev    - Development mode (nodemon server.js)
+
+================================================================================
+
+10. CUSTOMER JOURNEY FLOW
+================================================================================
+1. Visitor lands on homepage
+2. Browses products by category or search
+3. Views product details in modal
+4. Registers account or logs in
+5. Adds items to wishlist (optional)
+6. Adds items to cart with quantity controls
+7. Proceeds to checkout from cart sidebar
+8. Enters delivery address
+9. Places order with Cash on Delivery
+10. Receives order confirmation and tracking info
+11. Can view order history and track order status
+
+================================================================================
+
+11. ADMIN WORKFLOW
+================================================================================
+1. Access /admin.html
+2. Login with admin credentials
+3. View products table with statistics
+4. Add new products with images and details
+5. Edit existing product information
+6. Toggle product availability (without deleting)
+7. Delete products permanently (with confirmation)
+8. View all customer orders
+9. Update order statuses with history tracking
+10. Logout to secure dashboard
+
+================================================================================
+
+12. DEPLOYMENT OPTIONS DOCUMENTED
+================================================================================
+LOCAL NETWORK:
+  - Find IP via ipconfig
+  - Access via http://YOUR_IP:3000
+
+HOSTING PLATFORMS:
+  - Render (https://render.com)
+  - Railway (https://railway.app)
+  - Heroku (https://heroku.com)
+  - VPS/Dedicated Server
+
+================================================================================
+
+13. RECOMMENDATIONS
+================================================================================
+IMMEDIATE PRIORITIES:
+  1. Change default admin password in server.js
+  2. Add more products to the catalog (only 2 currently listed)
+  3. Configure SMTP credentials for order confirmation emails
+
+SHORT-TERM IMPROVEMENTS:
+  1. Implement JWT-based authentication for better security
+  2. Add rate limiting to prevent API abuse
+  3. Add input validation/sanitization library (Joi or express-validator)
+  4. Add product image optimization/compression
+  5. Implement pagination for products and orders tables
+
+LONG-TERM ENHANCEMENTS:
+  1. Migrate from JSON files to a proper database (MongoDB/PostgreSQL)
+  2. Add payment gateway integration (Razorpay, Stripe)
+  3. Implement inventory management
+  4. Add customer review and rating system
+  5. Add analytics dashboard for sales metrics
+  6. Implement automated database backups
+  7. Add multi-image upload support for products
+
+================================================================================
+
+14. CONTACT & OWNERSHIP
+================================================================================
+Project Name: AVIRU INDUSTRY
+Version: 1.0.0
+Author: AVIRU INDUSTRY
+License: MIT
+Business Type: Premium Furniture & Lumber Solutions
+Established: 1995 (per website content)
+Location: 123 Industrial Estate, Mumbai, Maharashtra 400001
+Contact: info@aviruindustry.com | +91 98765 43210
+
+================================================================================
+                         END OF REPORT
+================================================================================
+

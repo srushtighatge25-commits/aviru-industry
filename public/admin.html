@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - AVIRU INDUSTRY</title>
+  <link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="login-brand">
+        <img class="logo-img" src="./images/logo.jpg" alt="AVIRU Industry Logo">
+        <h2>AVIRU <span>INDUSTRY</span></h2>
+        <p>Admin Control Panel</p>
+      </div>
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label><i class="fas fa-user"></i> Username</label>
+          <input type="text" id="username" placeholder="Enter username" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+        <div class="login-hint">
+          <p>Default: <strong>admin</strong> / <strong>admin123</strong></p>
+        </div>
+        <div class="login-error" id="loginError"></div>
+      </form>
+      <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Website</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard" id="dashboard" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img class="logo-img" src="./images/logo.jpg" alt="AVIRU Industry Logo">
+        <span>AVIRU</span> INDUSTRY
+      </div>
+<nav class="sidebar-nav">
+        <a href="#" class="nav-item" data-section="dashboard">
+          <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item active" data-section="products">
+          <i class="fas fa-box-open"></i> Products
+        </a>
+        <a href="#" class="nav-item" data-section="add">
+          <i class="fas fa-plus-circle"></i> Add Product
+        </a>
+        <a href="#" class="nav-item" data-section="orders">
+          <i class="fas fa-shopping-bag"></i> Orders
+        </a>
+        <a href="#" class="nav-item" data-section="analytics">
+          <i class="fas fa-chart-pie"></i> Analytics
+        </a>
+        <a href="index.html" class="nav-item" target="_blank">
+          <i class="fas fa-external-link-alt"></i> View Website
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="btnLogout">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="dash-header">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="dash-title">
+          <h1 id="sectionTitle">Products Management</h1>
+        </div>
+        <div class="dash-user">
+          <span><i class="fas fa-user-shield"></i> Administrator</span>
+        </div>
+</header>
+
+      <!-- Dashboard Home Section -->
+      <section class="dash-section" id="dashboardSection">
+        <div class="stats-row">
+          <div class="stat-card blue">
+            <div class="stat-info">
+              <h3 id="dashTotalProducts">0</h3>
+              <p>Total Products</p>
+            </div>
+            <i class="fas fa-boxes"></i>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <h3 id="dashTotalOrders">0</h3>
+              <p>Total Orders</p>
+            </div>
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-info">
+              <h3 id="dashTotalRevenue">₹0</h3>
+              <p>Total Revenue</p>
+            </div>
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-info">
+              <h3 id="dashPendingOrders">0</h3>
+              <p>Pending Orders</p>
+            </div>
+            <i class="fas fa-clock"></i>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Orders</h2>
+            </div>
+            <div class="recent-orders-list" id="recentOrdersList">
+              <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Top Selling Products</h2>
+            </div>
+            <div class="top-products-list" id="topProductsList">
+              <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="dash-section active" id="productsSection">
+        <div class="stats-row">
+          <div class="stat-card blue">
+            <div class="stat-info">
+              <h3 id="totalProducts">0</h3>
+              <p>Total Products</p>
+            </div>
+            <i class="fas fa-boxes"></i>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <h3 id="availableProducts">0</h3>
+              <p>Available</p>
+            </div>
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-info">
+              <h3 id="unavailableProducts">0</h3>
+              <p>Unavailable</p>
+            </div>
+            <i class="fas fa-times-circle"></i>
+          </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+              <h2>All Products</h2>
+              <div class="card-actions">
+                <input type="text" id="adminSearch" placeholder="Search products...">
+                <button class="btn btn-primary" id="btnShowAdd">
+                  <i class="fas fa-plus"></i> Add Product
+                </button>
+              </div>
+            </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="productsTable">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price (₹)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Dynamic rows -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState" style="display:none;">
+            <i class="fas fa-box-open"></i>
+            <h3>No products yet</h3>
+            <p>Add your first product to get started.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add Product Section -->
+      <section class="dash-section" id="addSection">
+        <div class="card">
+          <div class="card-header">
+            <h2>Add New Product</h2>
+          </div>
+          <form class="product-form" id="addProductForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" id="pName" placeholder="e.g. Oak Dining Table" required>
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="pCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Living Room">Living Room</option>
+                  <option value="Bedroom">Bedroom</option>
+                  <option value="Office">Office</option>
+                  <option value="Lumber">Lumber</option>
+                  <option value="Outdoor">Outdoor</option>
+                  <option value="Dining">Dining</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number" id="pPrice" placeholder="e.g. 15000" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Availability</label>
+                <select id="pAvailable">
+                  <option value="true">Available</option>
+                  <option value="false">Out of Stock</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Description</label>
+                <textarea id="pDescription" rows="3" placeholder="Describe the product..."></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label>Product Image</label>
+                <div class="image-upload" id="imageUpload">
+                  <input type="file" id="pImage" accept="image/*" hidden>
+                  <div class="upload-preview" id="uploadPreview">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click or drag image here</p>
+                    <span>Max 5MB (JPG, PNG)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btnCancelAdd">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Product
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Edit Product Section -->
+      <section class="dash-section" id="editSection">
+        <div class="card">
+          <div class="card-header">
+            <h2>Edit Product</h2>
+          </div>
+          <form class="product-form" id="editProductForm">
+            <input type="hidden" id="eId">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" id="eName" required>
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="eCategory" required>
+                  <option value="">Select Category</option>
+                  <option value="Living Room">Living Room</option>
+                  <option value="Bedroom">Bedroom</option>
+                  <option value="Office">Office</option>
+                  <option value="Lumber">Lumber</option>
+                  <option value="Outdoor">Outdoor</option>
+                  <option value="Dining">Dining</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number" id="ePrice" min="0" required>
+              </div>
+              <div class="form-group">
+                <label>Availability</label>
+                <select id="eAvailable">
+                  <option value="true">Available</option>
+                  <option value="false">Out of Stock</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label>Description</label>
+                <textarea id="eDescription" rows="3"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <label>Product Image</label>
+                <div class="image-upload" id="editImageUpload">
+                  <input type="file" id="eImage" accept="image/*" hidden>
+                  <div class="upload-preview" id="editUploadPreview">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to change image</p>
+                    <span>Leave empty to keep current image</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="btnCancelEdit">Cancel</button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Update Product
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section class="dash-section" id="ordersSection">
+        <div class="stats-row">
+          <div class="stat-card blue">
+            <div class="stat-info">
+              <h3 id="totalOrders">0</h3>
+              <p>Total Orders</p>
+            </div>
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <div class="stat-card yellow">
+            <div class="stat-info">
+              <h3 id="pendingOrders">0</h3>
+              <p>Pending</p>
+            </div>
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <h3 id="deliveredOrders">0</h3>
+              <p>Delivered</p>
+            </div>
+            <i class="fas fa-check-circle"></i>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>All Orders</h2>
+            <div class="card-actions">
+              <input type="text" id="ordersSearch" placeholder="Search orders...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="ordersTable">
+              <thead>
+                <tr>
+<th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Total (₹)</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Dynamic rows -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="ordersEmptyState" style="display:none;">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>No orders yet</h3>
+            <p>Orders will appear here when customers place them.</p>
+          </div>
+        </div>
+</section>
+
+      <!-- Analytics Section -->
+      <section class="dash-section" id="analyticsSection">
+        <div class="stats-row">
+          <div class="stat-card purple">
+            <div class="stat-info">
+              <h3 id="analyticsTotalRevenue">₹0</h3>
+              <p>Total Revenue</p>
+            </div>
+            <i class="fas fa-rupee-sign"></i>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-info">
+              <h3 id="analyticsAvgOrder">₹0</h3>
+              <p>Avg Order Value</p>
+            </div>
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-info">
+              <h3 id="analyticsTotalItems">0</h3>
+              <p>Items Sold</p>
+            </div>
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-info">
+              <h3 id="analyticsConversion">0%</h3>
+              <p>Conversion Rate</p>
+            </div>
+            <i class="fas fa-percentage"></i>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Revenue Overview</h2>
+            </div>
+            <div class="chart-container" id="revenueChartContainer">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Orders by Status</h2>
+            </div>
+            <div class="chart-container" id="statusChartContainer">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Category Sales</h2>
+            </div>
+            <div class="chart-container" id="categoryChartContainer">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Top Products Performance</h2>
+            </div>
+            <div class="chart-container" id="topProductsChartContainer">
+              <canvas id="topProductsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Revenue Report</h2>
+            <div class="card-actions">
+              <select id="revenuePeriod">
+                <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="365">Last Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="revenueTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Orders</th>
+                  <th>Revenue (₹)</th>
+                  <th>Items Sold</th>
+                  <th>Avg Order (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="revenueTableBody">
+                <tr><td colspan="5" class="text-center">Loading revenue data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Detail Modal -->
+      <div class="order-detail-modal" id="orderDetailModal">
+        <div class="order-detail-box">
+          <div class="order-detail-header">
+            <h3>Order Details</h3>
+            <button class="btn-close-detail" id="btnCloseDetail"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="order-detail-body" id="orderDetailBody">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Action completed successfully</span>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="confirm-modal" id="confirmModal">
+    <div class="confirm-box">
+      <i class="fas fa-exclamation-triangle"></i>
+      <h3>Delete Product?</h3>
+      <p>This action cannot be undone. The product will be permanently removed.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="btnCancelDelete">Cancel</button>
+        <button class="btn btn-danger" id="btnConfirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
